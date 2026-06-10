@@ -45,6 +45,7 @@ type MiddlewareSpecApplyConfiguration struct {
 	// Deprecated: please use IPAllowList instead.
 	IPWhiteList       *dynamic.IPWhiteList              `json:"ipWhiteList,omitempty"`
 	IPAllowList       *dynamic.IPAllowList              `json:"ipAllowList,omitempty"`
+	IPFilter          *dynamic.IPFilter                 `json:"ipFilter,omitempty"`
 	Headers           *dynamic.Headers                  `json:"headers,omitempty"`
 	EncodedCharacters *dynamic.EncodedCharacters        `json:"encodedCharacters,omitempty"`
 	Errors            *ErrorPageApplyConfiguration      `json:"errors,omitempty"`
@@ -134,6 +135,14 @@ func (b *MiddlewareSpecApplyConfiguration) WithIPWhiteList(value dynamic.IPWhite
 // If called multiple times, the IPAllowList field is set to the value of the last call.
 func (b *MiddlewareSpecApplyConfiguration) WithIPAllowList(value dynamic.IPAllowList) *MiddlewareSpecApplyConfiguration {
 	b.IPAllowList = &value
+	return b
+}
+
+// WithIPFilter sets the IPFilter field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the IPFilter field is set to the value of the last call.
+func (b *MiddlewareSpecApplyConfiguration) WithIPFilter(value dynamic.IPFilter) *MiddlewareSpecApplyConfiguration {
+	b.IPFilter = &value
 	return b
 }
 

@@ -30,6 +30,7 @@ type Middleware struct {
 	// Deprecated: please use IPAllowList instead.
 	IPWhiteList       *IPWhiteList       `json:"ipWhiteList,omitempty" toml:"ipWhiteList,omitempty" yaml:"ipWhiteList,omitempty" export:"true"`
 	IPAllowList       *IPAllowList       `json:"ipAllowList,omitempty" toml:"ipAllowList,omitempty" yaml:"ipAllowList,omitempty" export:"true"`
+	IPFilter          *IPFilter          `json:"ipFilter,omitempty" toml:"ipFilter,omitempty" yaml:"ipFilter,omitempty" export:"true"`
 	Headers           *Headers           `json:"headers,omitempty" toml:"headers,omitempty" yaml:"headers,omitempty" export:"true"`
 	EncodedCharacters *EncodedCharacters `json:"encodedCharacters,omitempty" toml:"encodedCharacters,omitempty" yaml:"encodedCharacters,omitempty" export:"true"`
 	Errors            *ErrorPage         `json:"errors,omitempty" toml:"errors,omitempty" yaml:"errors,omitempty" export:"true"`
@@ -550,6 +551,28 @@ type IPAllowList struct {
 	IPStrategy  *IPStrategy `json:"ipStrategy,omitempty" toml:"ipStrategy,omitempty" yaml:"ipStrategy,omitempty" label:"allowEmpty" file:"allowEmpty" kv:"allowEmpty" export:"true"`
 	// RejectStatusCode defines the HTTP status code used for refused requests.
 	// If not set, the default is 403 (Forbidden).
+	RejectStatusCode int `json:"rejectStatusCode,omitempty" toml:"rejectStatusCode,omitempty" yaml:"rejectStatusCode,omitempty" label:"allowEmpty" file:"allowEmpty" kv:"allowEmpty" export:"true"`
+}
+
+// +k8s:deepcopy-gen=true
+
+// IPFilter holds the IP filter middleware configuration.
+// This middleware accepts or rejects requests based on the client IP, supporting both allow and deny lists.
+type IPFilter struct {
+	// AllowList is a list of IPs and CIDR ranges that are explicitly allowed.
+	// Supports IPv4 and IPv6 addresses and CIDR notation (e.g. "192.168.1.0/24").
+	AllowList []string `json:"allowList,omitempty" toml:"allowList,omitempty" yaml:"allowList,omitempty" export:"true"`
+	// DenyList is a list of IPs and CIDR ranges that are explicitly denied.
+	// DenyList is evaluated before AllowList: a match here always rejects, even if the IP also matches AllowList.
+	DenyList []string `json:"denyList,omitempty" toml:"denyList,omitempty" yaml:"denyList,omitempty" export:"true"`
+	// IPStrategy selects which IP to evaluate when the request has been forwarded through proxies.
+	IPStrategy *IPStrategy `json:"ipStrategy,omitempty" toml:"ipStrategy,omitempty" yaml:"ipStrategy,omitempty" label:"allowEmpty" file:"allowEmpty" kv:"allowEmpty" export:"true"`
+	// DefaultAction is the action taken when the client IP matches neither list.
+	// Accepted values: "allow", "deny".
+	// Default: "deny" when AllowList is non-empty; "allow" when only DenyList is set.
+	DefaultAction string `json:"defaultAction,omitempty" toml:"defaultAction,omitempty" yaml:"defaultAction,omitempty" export:"true"`
+	// RejectStatusCode is the HTTP status code returned for denied requests.
+	// Must be a valid HTTP status code. Default: 403.
 	RejectStatusCode int `json:"rejectStatusCode,omitempty" toml:"rejectStatusCode,omitempty" yaml:"rejectStatusCode,omitempty" label:"allowEmpty" file:"allowEmpty" kv:"allowEmpty" export:"true"`
 }
 

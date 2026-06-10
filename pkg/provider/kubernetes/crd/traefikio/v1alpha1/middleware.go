@@ -35,6 +35,7 @@ type MiddlewareSpec struct {
 	// Deprecated: please use IPAllowList instead.
 	IPWhiteList       *dynamic.IPWhiteList       `json:"ipWhiteList,omitempty"`
 	IPAllowList       *dynamic.IPAllowList       `json:"ipAllowList,omitempty"`
+	IPFilter          *dynamic.IPFilter          `json:"ipFilter,omitempty"`
 	Headers           *dynamic.Headers           `json:"headers,omitempty"`
 	EncodedCharacters *dynamic.EncodedCharacters `json:"encodedCharacters,omitempty"`
 	Errors            *ErrorPage                 `json:"errors,omitempty"`

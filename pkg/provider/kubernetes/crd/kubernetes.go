@@ -318,6 +318,7 @@ func (p *Provider) loadConfigurationFromCRD(ctx context.Context, client Client) 
 			Chain:             chain,
 			IPWhiteList:       middleware.Spec.IPWhiteList,
 			IPAllowList:       middleware.Spec.IPAllowList,
+			IPFilter:          middleware.Spec.IPFilter,
 			Headers:           middleware.Spec.Headers,
 			EncodedCharacters: middleware.Spec.EncodedCharacters,
 			Errors:            errorPage,
